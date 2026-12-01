@@ -26,10 +26,10 @@ When HR updates an employee record in the central directory, the hub publishes a
 
 ## Team members (Group 3)
 
-- **Seyavan Yathavan** (CB016320)
-- **Samson Paheeradan** (CB016145)
-- **Nuhaz Noor** (CB016194)
-- **Aaqil Salman** (CB015796)
+- **[Seyavan Yathavan](https://github.com/Seyavan)** (CB016320)
+- **[Samson Paheeradan](https://github.com/CB016145)** (CB016145)
+- **[Nuhaz Noor](https://github.com/nuhaznoor2007-netizen)** (CB016194)
+- **[Aaqil Salman](https://github.com/Aaqilsal)** (CB015796)
 
 ## Branch strategy
 
