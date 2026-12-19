@@ -1,0 +1,74 @@
+name: surge-hub
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${PG_OWNER:?Run setup first}
+      HUB_DB_PASSWORD: ${HUB_DB_PASSWORD:?Run setup first}
+      KC_DB_PASSWORD: ${KC_DB_PASSWORD:?Run setup first}
+    volumes:
+      - hubdata:/var/lib/postgresql/data
+      - ./deploy/init.sh:/docker-entrypoint-initdb.d/10-create.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -h 127.0.0.1 -U postgres -d postgres"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+  identity:
+    image: quay.io/keycloak/keycloak:26.8.3
+    command: ["start","--import-realm"]
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    mem_limit: 1500m
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://db:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${KC_DB_PASSWORD:?Run setup first}
+      KC_HOSTNAME: https://${DOMAIN}/auth
+      KC_HTTP_ENABLED: "true"
+      KC_HTTP_RELATIVE_PATH: /auth
+      KC_PROXY_HEADERS: xforwarded
+      KC_CACHE: local
+      KC_HTTP_ACCESS_LOG_ENABLED: "false"
+      KC_DB_POOL_MAX_SIZE: "10"
+    volumes:
+      - ./.private/import:/opt/keycloak/data/import:ro
+      - ./deploy/theme:/opt/keycloak/themes/surge:ro
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://hub:${HUB_DB_PASSWORD}@db:5432/${HUB_DATABASE:-hub}
+      HUB_SEED: ${HUB_SEED:-demo}
+      HUB_BUILD: ${HUB_BUILD:-source}
+      HUB_SUBJECTS: ${HUB_SUBJECTS:?Run setup first}
+      ORIGIN: https://${DOMAIN}
+      OIDC_SECRET: ${OIDC_SECRET:?Run setup first}
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [web, identity]
+    ports:
+      - "80:80"
+      - "443:443"
+    networks:
+      default:
+        aliases:
+          - ${DOMAIN:?Run setup first}
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - caddyconfig:/config
+volumes:
+  hubdata:
+  certificates:
+  caddyconfig:

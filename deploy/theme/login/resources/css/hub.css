@@ -1,0 +1,123 @@
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('/inter-tight.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('/instrument-sans.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root {
+  --paper: #ffffff;
+  --ground: #f7f7f6;
+  --ink: #222222;
+  --line: #c6c6c6;
+  --red: #e91d27;
+  --active: #bd1420;
+  --title: 'Inter Tight', Helvetica, Arial, sans-serif;
+  --font: 'Instrument Sans', Helvetica, Arial, sans-serif;
+}
+html,
+body,
+.pf-v5-c-login {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font);
+}
+.pf-v5-c-login__container {
+  max-width: 30rem;
+  margin: auto;
+}
+.pf-v5-c-login__main {
+  border-top: 3px solid var(--red);
+  background: var(--paper);
+  box-shadow: none;
+}
+#kc-header-wrapper {
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font: 600 1.35rem var(--title);
+  overflow-wrap: break-word;
+  text-align: left;
+}
+#kc-header-wrapper::before {
+  content: '';
+  background: url('/surge.svg') left center / 92px auto no-repeat;
+  border-right: 1px solid var(--line);
+  height: 34px;
+  width: 110px;
+  flex-shrink: 0;
+}
+#kc-login {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 6px;
+  min-height: 46px;
+}
+#kc-login:hover {
+  background: var(--active);
+}
+#kc-page-title {
+  color: var(--ink);
+  font: 600 2rem var(--title);
+  letter-spacing: -0.035em;
+}
+:focus-visible {
+  outline: 3px solid var(--active);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+#kc-header #kc-header-wrapper,
+#kc-header #kc-header-wrapper * {
+  font: 570 1.35rem var(--title) !important;
+  letter-spacing: -0.022em !important;
+  color: var(--ink) !important;
+  text-transform: none !important;
+}
+#kc-header {
+  margin-bottom: 10px;
+}
+.pf-v5-c-login__container {
+  width: min(100%, 31rem) !important;
+}
+.pf-v5-c-form-control {
+  min-height: 44px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+}
+.pf-v5-c-form-control:focus-within {
+  border-color: var(--ink);
+  outline: 2px solid var(--active);
+  outline-offset: 1px;
+}
+.pf-v5-c-form-control input:focus-visible {
+  outline: none;
+}
+.pf-v5-c-form-control::after,
+.pf-v5-c-form-control::before {
+  border: 0 !important;
+}
+#kc-form-login .pf-v5-c-button {
+  min-height: 44px;
+}
+.pf-v5-c-form__label-text {
+  font: 550 1rem var(--font);
+}
+.pf-v5-c-login__main::before {
+  display: none !important;
+}
+.pf-v5-c-login__main {
+  background-image: none !important;
+}
+.pf-v5-c-form-control {
+  border-color: var(--ink);
+}

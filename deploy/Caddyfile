@@ -1,0 +1,24 @@
+{$DOMAIN} {
+    encode zstd gzip
+    header {
+        -Server
+        Referrer-Policy "no-referrer"
+        X-Content-Type-Options "nosniff"
+        X-Robots-Tag "noindex, nofollow"
+    }
+    @realm path /auth/realms/surge/* /auth/resources/*
+    handle @realm {
+        reverse_proxy identity:8080 {
+            header_up X-Forwarded-Port 443
+            header_up -X-Forwarded-Prefix
+            header_up -Forwarded
+        }
+    }
+    @other path /auth /auth/*
+    handle @other {
+        respond 404
+    }
+    handle {
+        reverse_proxy web:3000
+    }
+}
