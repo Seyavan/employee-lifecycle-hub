@@ -2,7 +2,7 @@
 
 **20 December 2026** · [Revision 294d51d](https://github.com/Seyavan/employee-lifecycle-hub/commit/294d51dc65b8a1d12befdbb50ecce10787a8ec95) · [Hub checks 6](https://github.com/Seyavan/employee-lifecycle-hub/actions/runs/50507554901)
 
-The automated checks passed. The release decision still depends on the manual results and the version running on the host.
+The automated checks passed. The release decision still depends on the manual results and the version running on the host. 
 
 ## Which build was checked?
 
