@@ -1,51 +1,69 @@
-# Employee Lifecycle Hub
+<h1 align="center">Employee Lifecycle Hub</h1>
 
-Event-driven access management service that automates employee onboarding, role changes, suspensions, and offboarding across workplace tools.
+<p align="center">
+  HR records a hire, transfer or exit once. The hub updates access in four tools.<br>
+  We simulate Google Workspace, Slack, Jira and GitHub, so no real accounts change.
+</p>
 
-Built by Group 3 for COMP50074 (Professional Practice and Project Management) based on Scenario 04 from Surge Global.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/tandpfun/skill-icons/7f7e691e71aec64e8354bf697835e009d1ad80f8/icons/TypeScript.svg"
+       alt="TypeScript" title="TypeScript" width="38" height="38">
+  <img src="https://raw.githubusercontent.com/tandpfun/skill-icons/7f7e691e71aec64e8354bf697835e009d1ad80f8/icons/JavaScript.svg"
+       alt="JavaScript" title="JavaScript" width="38" height="38">
+  <img src="https://raw.githubusercontent.com/tandpfun/skill-icons/7f7e691e71aec64e8354bf697835e009d1ad80f8/icons/CSS.svg"
+       alt="CSS" title="CSS" width="38" height="38">
+  <img src="https://raw.githubusercontent.com/tandpfun/skill-icons/7f7e691e71aec64e8354bf697835e009d1ad80f8/icons/NodeJS-Dark.svg"
+       alt="Node.js" title="Node.js" width="38" height="38">
+  <img src="https://raw.githubusercontent.com/tandpfun/skill-icons/7f7e691e71aec64e8354bf697835e009d1ad80f8/icons/ExpressJS-Dark.svg"
+       alt="Express" title="Express" width="38" height="38">
+  <img src="https://raw.githubusercontent.com/tandpfun/skill-icons/7f7e691e71aec64e8354bf697835e009d1ad80f8/icons/PostgreSQL-Dark.svg"
+       alt="PostgreSQL" title="PostgreSQL" width="38" height="38">
+  <img src="https://raw.githubusercontent.com/tandpfun/skill-icons/7f7e691e71aec64e8354bf697835e009d1ad80f8/icons/Docker.svg"
+       alt="Docker" title="Docker" width="38" height="38">
+</p>
 
-## Overview
+## Run locally
 
-When HR updates an employee record in the central directory, the hub publishes a versioned JSON event. Connected adapters listen for those events to create, update, freeze, or revoke access across workplace tools, route sensitive actions for manager or IT approval, and write every change to an append-only audit log.
+Use Node.js 24.12.0 or later.
 
-### Implemented modules
+```sh
+git clone https://github.com/Seyavan/employee-lifecycle-hub.git
+cd employee-lifecycle-hub
+npm ci
+npm run preview
+```
 
-- **Master Employee Directory:** Manages permanent, intern, and contract profiles across lifecycle states (`Hired`, `Active`, `RoleChanged`, `TeamMoved`, `Suspended`, `Resigned`, `Exited`).
-- **Event Dispatcher:** Publishes `v1` JSON payloads with idempotency keys to block duplicate account creation and a pending buffer to sequence out-of-order events.
-- **Role Rules and Approval Queue:** Maps default tools and Slack channels by department and contract type, requiring manager or IT sign-off for terminations, production access, and investigation freezes.
-- **SCIM 2.0 Connector Layer:** Connects live to Keycloak for user and group provisioning alongside database-backed simulators for Google Workspace, Slack (global, department, and project channels), Jira, GitHub, and client environment access lists.
-- **Retry Console and Audit Log:** Stores failed deliveries in a dead-letter queue for manual replay, gives staff a read-only Employee Launchpad, and maintains a searchable compliance log.
+Open [127.0.0.1:4173](http://127.0.0.1:4173). The preview saves sample records in your browser.
+The hosted app uses Keycloak for sign-in and PostgreSQL for storage.
 
-## Tech stack
+## What if GitHub is offline?
 
-- **Runtime and Backend:** Node.js, TypeScript, Express 5
-- **Frontend:** EJS, Tailwind CSS, Alpine.js
-- **Database:** PostgreSQL
-- **Identity and Provisioning:** Keycloak (OIDC SSO and SCIM 2.0)
-- **Validation and Testing:** Zod, DOMPurify, Node.js Test Runner, Supertest
+In the demo, an intern's contract has ended. GitHub was offline when IT approved her exit.
 
-## Team members (Group 3)
+Open **Local test**, choose **Change test account** and select **Ishaan Fernando** (IT administrator).
 
-- **[Seyavan Yathavan](https://github.com/Seyavan)** (CB016320)
-- **[Samson Paheeradan](https://github.com/CB016145)** (CB016145)
-- **[Nuhaz Noor](https://github.com/nuhaznoor2007-netizen)** (CB016194)
-- **[Aaqil Salman](https://github.com/Aaqilsal)** (CB015796)
+| Action | Confirmed | What happens |
+| --- | :---: | --- |
+| **View event** | 3 of 4 | The intern still has read access to `surge/atlas`. |
+| **Restore GitHub** | 3 of 4 | GitHub is online, but the removal is still pending. |
+| **Retry GitHub** | 4 of 4 | GitHub removes her access. The other tools stay at one attempt. |
 
-## Branch strategy
+<details>
+<summary>Run the checks</summary>
 
-- `main`: Stable, demo-ready release branch
-- `dev`: Integration branch for tested features
-- `feat/SLH-1-employee-directory`: Master Employee Directory and lifecycle state machine
-- `feat/SLH-2-event-dispatcher`: Event bus, SCIM 2.0 connectors, and tool simulators
-- `docs/SLH-6-sprint1-artifacts`: User stories, Draw.io UML diagrams, and manual QA test logs
+```sh
+npm run check
+npm test
+npx playwright-core install chromium
+npm run test:browser
+```
 
-## Commit guidelines
+</details>
 
-Follow the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) specification so commits link cleanly to Jira issues. Keep every line under 100 characters.
+## Group 3
 
-```text
-<type>(<scope>): <subject>
+We built this for COMP50074 (Professional Practice and Project Management) using Surge Global's Scenario 04.
 
-<body>
-
-<footer>
+| [Seyavan Yathavan](https://github.com/Seyavan) | [Samson Paheeradan](https://github.com/CB016145) | [Nuhaz Noor](https://github.com/nuhaznoor2007-netizen) | [Aaqil Salman](https://github.com/Aaqilsal) |
+| :---: | :---: | :---: | :---: |
+| CB016320 | CB016145 | CB016194 | CB015796 |
