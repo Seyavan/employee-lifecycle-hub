@@ -1,8 +1,7 @@
 <h1 align="center">Employee Lifecycle Hub</h1>
 
 <p align="center">
-  HR records a hire, transfer or exit once. The hub updates access in four tools.<br>
-  We simulate Google Workspace, Slack, Jira and GitHub, so no real accounts change.
+  The hub updates access to workplace tools when employees join, change roles or leave.
 </p>
 
 <p align="center">
@@ -22,9 +21,21 @@
        alt="Docker" title="Docker" width="38" height="38">
 </p>
 
-## Run locally
+## Architecture
 
-Use Node.js 24.12.0 or later.
+The [hosted app](compose.yaml) uses Keycloak for sign-in and PostgreSQL for storage.
+The hub simulates Google Workspace, Slack, Jira and GitHub.
+
+| Module | Responsibility |
+| --- | --- |
+| [Access rules](src/model.ts) | Set permissions by department, contract type, role and project. |
+| [Approvals](src/engine.ts) | Require IT approval for terminations, account freezes and production access. |
+| [Event delivery](src/delivery.ts) | Record each tool's response and retry failed updates individually. |
+| [Access history](src/history.ts) | Reconstruct an employee's permissions at a given time. |
+
+## Development
+
+Requires Node.js 24.12.0 or later.
 
 ```sh
 git clone https://github.com/Seyavan/employee-lifecycle-hub.git
@@ -33,23 +44,10 @@ npm ci
 npm run preview
 ```
 
-Open [127.0.0.1:4173](http://127.0.0.1:4173). The preview saves sample records in your browser.
-The hosted app uses Keycloak for sign-in and PostgreSQL for storage.
-
-## What if GitHub is offline?
-
-In the demo, an intern's contract has ended. GitHub was offline when IT approved her exit.
-
-Open **Local test**, choose **Change test account** and select **Ishaan Fernando** (IT administrator).
-
-| Action | Confirmed | What happens |
-| --- | :---: | --- |
-| **View event** | 3 of 4 | The intern still has read access to `surge/atlas`. |
-| **Restore GitHub** | 3 of 4 | GitHub is online, but the removal is still pending. |
-| **Retry GitHub** | 4 of 4 | GitHub removes her access. The other tools stay at one attempt. |
+Open the URL printed in the terminal. The preview stores sample data in your browser.
 
 <details>
-<summary>Run the checks</summary>
+<summary>Type checking and tests</summary>
 
 ```sh
 npm run check
@@ -62,7 +60,8 @@ npm run test:browser
 
 ## Group 3
 
-We built this for COMP50074 (Professional Practice and Project Management) using Surge Global's Scenario 04.
+COMP50074, Professional Practice and Project Management<br>
+Surge Global, Scenario 04
 
 | [Seyavan Yathavan](https://github.com/Seyavan) | [Samson Paheeradan](https://github.com/CB016145) | [Nuhaz Noor](https://github.com/nuhaznoor2007-netizen) | [Aaqil Salman](https://github.com/Aaqilsal) |
 | :---: | :---: | :---: | :---: |
